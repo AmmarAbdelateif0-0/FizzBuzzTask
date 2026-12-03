@@ -8,7 +8,7 @@ namespace FizzBuzzTask
 {
     public class FizzBuzzResult
     {
-        public string Result { get; }
+        public string Output { get; }
         public int FizzCount { get; }
         public int BuzzCount { get; }
         public int FizzBuzzCount { get; }
@@ -21,7 +21,7 @@ namespace FizzBuzzTask
            int buzzCount,
            int fizzBuzzCount)
         {
-            Result = res;
+            Output = res;
             FizzCount = fizzCount;
             BuzzCount = buzzCount;
             FizzBuzzCount = fizzBuzzCount;

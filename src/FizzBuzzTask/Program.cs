@@ -7,14 +7,14 @@ class Program
         Console.WriteLine("Enter a string (7-100 characters)");
         string? input = Console.ReadLine();
 
-        var detector = new FuzzBuzzDetector();
+        var detector = new FizzBuzzDetector();
 
         try
         {
-            FizzBuzzResult res = detector.GetOverLapping(input ?? "");
+            FizzBuzzResult res = detector.GetOverLappings(input ?? "");
             Console.WriteLine();
             Console.WriteLine("Output:");
-            Console.WriteLine(res.Result);
+            Console.WriteLine(res.Output);
             Console.WriteLine();
             Console.WriteLine($"Fizz Count: {res.FizzCount}");
             Console.WriteLine();

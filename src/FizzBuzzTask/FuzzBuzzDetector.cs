@@ -1,18 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
 using System.Text;
-using System.Threading.Tasks;
-using System.Xml;
+
 
 namespace FizzBuzzTask
 {
-    public class FuzzBuzzDetector
+    public class FizzBuzzDetector
     {
         private const int MinLength = 7;
         private const int MaxLength = 100;
-        public FizzBuzzResult GetOverLapping(string input)
+        public FizzBuzzResult GetOverLappings(string input)
         {
 
             Validate(input);
@@ -33,7 +29,11 @@ namespace FizzBuzzTask
                     int start = i;
 
                     // to know the start and the end of the word
-                    while(i<input.Length && char.IsLetterOrDigit(input[i]))
+                    while(i<input.Length && (char.IsLetterOrDigit(input[i]) ||
+                        (input[i] == '\'' &&
+                         i > start &&
+                         i + 1 < input.Length &&
+                         char.IsLetterOrDigit(input[i + 1]))))
                     {
                         i++;
                     }
