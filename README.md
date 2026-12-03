@@ -115,11 +115,6 @@ dotnet run --project src/FizzBuzzTask
 
 Enter a string between 7 and 100 characters when prompted.
 
-### Run Unit Tests
-
-```bash
-dotnet test
-```
 
 ## Testing
 
