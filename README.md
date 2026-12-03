@@ -123,18 +123,23 @@ dotnet test
 
 ## Testing
 
-The project includes unit tests covering:
+The project includes **8 unit test cases** using xUnit to verify the main functionality and input validation.
 
-- Every third word replacement.
-- Every fifth word replacement.
-- Every fifteenth word replacement.
-- Correct replacement counting.
-- Preservation of punctuation and whitespace.
-- Null input validation.
-- Minimum and maximum input length boundaries.
+### Test Coverage
 
-## Author
+| Test Scenario | Expected Behavior |
+|---|---|
+| Akvelon example output | Returns the expected transformed string |
+| Fizz count | Returns 5 |
+| Buzz count | Returns 3 |
+| FizzBuzz count | Returns 1 |
+| Total replacement count | Returns 9 |
+| Null input | Throws `ArgumentNullException` |
+| Input shorter than minimum | Throws `ArgumentOutOfRangeException` |
+| Input length verification | Confirms the example input contains 100 characters |
 
-**Ammar Abdellatif Abdelghany**
+### Run Tests
 
-[GitHub](https://github.com/AmmarAbdelateif0-0) · [LinkedIn](https://www.linkedin.com/in/ammar-abdellatif-400193266/)
+```bash
+dotnet test
+```
