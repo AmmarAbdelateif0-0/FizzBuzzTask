@@ -78,13 +78,18 @@ namespace FizzBuzzTask
         // check if the input is null or out of range
         private static void Validate(string input)
         {
-            if(input == null)
+            if (input == null)
             {
-                throw new ArgumentNullException(nameof(input), "Input cannot be null.");
+                throw new ArgumentNullException(
+                    nameof(input),
+                    "Input cannot be null.");
             }
-            if(input.Length < 7 || input.Length > 100)
+
+            if (input.Length < MinLength || input.Length > MaxLength)
             {
-                throw new ArgumentOutOfRangeException(nameof(input), $"Input length must be between {MinLength} and {MaxLength} characters.");
+                throw new ArgumentOutOfRangeException(
+                    nameof(input),
+                    $"Input length must be between {MinLength} and {MaxLength} characters.");
             }
         }
     }

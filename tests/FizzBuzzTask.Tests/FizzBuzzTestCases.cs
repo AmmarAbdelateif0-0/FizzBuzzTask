@@ -3,12 +3,8 @@
 public class FizzBuzzTestCases
 {
     private readonly FizzBuzzDetector _detector = new();
-    private const string Input = """
-            Mary had a little lamb
-            Little lamb, little lamb
-            Mary had a little lamb
-            It's fleece was white as snow
-            """;
+    private const string Input =
+    "Mary had a little lamb Little lamb, little lamb Mary had a little lamb It's fleece was white as snow";
 
     [Fact]
     public void GetOverlappings_AkvelonExample_ReturnsExpectedResult()
@@ -17,12 +13,9 @@ public class FizzBuzzTestCases
         FizzBuzzResult result = _detector.GetOverLappings(Input);
 
         // Assert
-        string expectedOutput = """
-                Mary had Fizz little Buzz
-                Fizz lamb, little Fizz
-                Buzz had Fizz little lamb
-                FizzBuzz fleece was Fizz as Buzz
-                """;
+        string expectedOutput =
+        "Mary had Fizz little Buzz Fizz lamb, little Fizz Buzz had Fizz little lamb FizzBuzz fleece was Fizz as Buzz";
+
 
         Assert.Equal(expectedOutput, result.Output);
     }
@@ -81,5 +74,11 @@ public class FizzBuzzTestCases
         // Act & Assert
         Assert.Throws<ArgumentOutOfRangeException>(
             () => _detector.GetOverLappings(input));
+    }
+
+    [Fact]
+    public void Input_HasExpectedLength()
+    {
+        Assert.Equal(100, Input.Length);
     }
 }
