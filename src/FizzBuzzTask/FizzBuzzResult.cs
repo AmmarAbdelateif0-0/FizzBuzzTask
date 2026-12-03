@@ -6,7 +6,26 @@ using System.Threading.Tasks;
 
 namespace FizzBuzzTask
 {
-    internal class FizzBuzzResult
+    public class FizzBuzzResult
     {
+        public string Result { get; }
+        public int FizzCount { get; }
+        public int BuzzCount { get; }
+        public int FizzBuzzCount { get; }
+
+        public int Count => FizzBuzzCount + FizzCount + BuzzCount;
+
+        public FizzBuzzResult(
+           string res,
+           int fizzCount,
+           int buzzCount,
+           int fizzBuzzCount)
+        {
+            Result = res;
+            FizzCount = fizzCount;
+            BuzzCount = buzzCount;
+            FizzBuzzCount = fizzBuzzCount;
+        }
+
     }
 }
