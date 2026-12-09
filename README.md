@@ -203,6 +203,8 @@ The latest generated coverage report shows:
 | Program | 0% | 0% |
 | **Overall** | **80.4%** | **92.3%** |
 
+![Code Coverage Report](images/coverage-report.png)
+
 The detector's business logic has complete line and branch coverage. The overall percentage is lower because the console application's `Program` class is not covered by the current unit tests.
 
 ## Test Scenarios
