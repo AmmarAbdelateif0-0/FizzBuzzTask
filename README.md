@@ -1,31 +1,63 @@
-# Akvelon Coding Task – FizzBuzz
+# FizzBuzz Task
 
-A C# console application that implements the FizzBuzz algorithm by replacing words according to their positions in the input string.
+A C#/.NET implementation of the FizzBuzz algorithm developed as part of the **Akvelon Coding Assessment**.
 
-Developed as part of the **Akvelon coding assignment**.
+The application processes alphanumeric words in an input string and replaces specific words based on their positions, while preserving the original punctuation and whitespace.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Requirements](#requirements)
+- [How It Works](#how-it-works)
+- [Example](#example)
+- [Project Structure](#project-structure)
+- [Technologies](#technologies)
+- [Getting Started](#getting-started)
+- [Running Tests](#running-tests)
+- [Code Coverage](#code-coverage)
+- [Test Scenarios](#test-scenarios)
 
 ## Overview
 
-The application processes an input string, identifies alphanumeric words, and replaces them based on their positions while preserving the original punctuation and whitespace.
+The application implements a `FizzBuzzDetector` class with a `GetOverLappings` method that accepts a string and returns a `FizzBuzzResult` object containing:
 
-### Replacement Rules
+- The processed output string.
+- The total number of replacements performed.
 
-| Word Position | Replacement |
-|---|---|
-| Every 3rd word | `Fizz` |
-| Every 5th word | `Buzz` |
-| Every 15th word | `FizzBuzz` |
+The implementation processes the input character by character without relying on built-in or third-party FizzBuzz detection utilities.
 
-**Important:**
-- Only alphanumeric words are counted.
-- Punctuation and whitespace are ignored when calculating word positions.
-- Original punctuation and whitespace are preserved in the output.
-- Words at positions divisible by both 3 and 5 are replaced with `FizzBuzz`.
-- Each replacement (`Fizz`, `Buzz`, or `FizzBuzz`) counts as one occurrence.
+## Requirements
+
+The implementation follows the assessment requirements:
+
+- Input must not be `null`.
+- Input length must be between **7 and 100 characters**, inclusive.
+- Only alphanumeric words are considered when calculating word positions.
+- Punctuation and whitespace are preserved in the output.
+- Every 3rd word is replaced with `Fizz`.
+- Every 5th word is replaced with `Buzz`.
+- Every 15th word is replaced with `FizzBuzz`.
+- Each replacement contributes exactly **1** to the total count, including `FizzBuzz`.
+
+## How It Works
+
+The `FizzBuzzDetector` processes the input string sequentially:
+
+1. Validates the input.
+2. Identifies alphanumeric words while preserving separators.
+3. Tracks the position of each word.
+4. Applies the replacement rules in the following order:
+   - Divisible by 15 → `FizzBuzz`
+   - Divisible by 3 → `Fizz`
+   - Divisible by 5 → `Buzz`
+5. Increments the total count once for each replacement.
+6. Returns the processed string and total count in a `FizzBuzzResult` object.
+
+Checking divisibility by 15 first ensures that words matching both the Fizz and Buzz conditions are replaced with `FizzBuzz` and counted only once.
 
 ## Example
 
-### Input
+**Input:**
 
 ```text
 Mary had a little lamb
@@ -37,7 +69,7 @@ Mary had a little lamb
 It's fleece was white as snow
 ```
 
-### Expected Output
+**Expected Output:**
 
 ```text
 Mary had Fizz little Buzz
@@ -49,55 +81,47 @@ Buzz had Fizz little lamb
 FizzBuzz fleece was Fizz as Buzz
 ```
 
-### Result
+**Total Count:**
 
 ```text
-Count: 9
+9
 ```
-
-The count represents the total number of replacements performed.
-
-## Input Validation
-
-The application validates input before processing:
-
-- Input must not be null.
-- Minimum input length: 7 characters.
-- Maximum input length: 100 characters.
-- Invalid inputs are handled through appropriate exceptions.
 
 ## Project Structure
 
 ```text
 FizzBuzzTask/
+│
+├── FizzBuzzTask.sln
+│
 ├── src/
 │   └── FizzBuzzTask/
-│       ├── Program.cs
-│       ├── FizzBuzzDetector.cs
+│       ├── FizzBuzzTask.csproj
+│       ├── FuzzBuzzDetector.cs
 │       ├── FizzBuzzResult.cs
-│       └── FizzBuzzTask.csproj
+│       └── Program.cs
 │
 ├── tests/
 │   └── FizzBuzzTask.Tests/
-│       ├── FizzBuzzTestCases.cs
-│       └── FizzBuzzTask.Tests.csproj
+│       ├── FizzBuzzTask.Tests.csproj
+│       └── FizzBuzzTestCases.cs
 │
-├── FizzBuzzTask.sln
 └── README.md
 ```
 
 ## Technologies
 
-- C#
-- .NET 9
-- xUnit
-- Coverlet (Code Coverage)
+- **C#**
+- **.NET 9**
+- **xUnit** – Unit testing framework.
+- **Coverlet** – Code coverage collection.
+- **ReportGenerator** – HTML coverage report generation.
 
 ## Getting Started
 
 ### Prerequisites
 
-- .NET 9 SDK
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
 - Git
 
 ### Clone the Repository
@@ -107,34 +131,108 @@ git clone https://github.com/AmmarAbdelateif0-0/FizzBuzzTask.git
 cd FizzBuzzTask
 ```
 
+### Build the Project
+
+```bash
+dotnet build
+```
+
 ### Run the Application
 
 ```bash
 dotnet run --project src/FizzBuzzTask
 ```
 
-Enter a string between 7 and 100 characters when prompted.
+## Running Tests
 
+The project uses **xUnit** to verify the functionality of `FizzBuzzDetector`.
 
-## Testing
-
-The project includes **8 unit test cases** using xUnit to verify the main functionality and input validation.
-
-### Test Coverage
-
-| Test Scenario | Expected Behavior |
-|---|---|
-| Akvelon example output | Returns the expected transformed string |
-| Fizz count | Returns 5 |
-| Buzz count | Returns 3 |
-| FizzBuzz count | Returns 1 |
-| Total replacement count | Returns 9 |
-| Null input | Throws `ArgumentNullException` |
-| Input shorter than minimum | Throws `ArgumentOutOfRangeException` |
-| Input length verification | Confirms the example input contains 100 characters |
-
-### Run Tests
+Run all unit tests using:
 
 ```bash
 dotnet test
 ```
+
+## Code Coverage
+
+Code coverage is collected using **Coverlet**.
+
+### Collect Coverage
+
+```bash
+dotnet test --collect:"XPlat Code Coverage"
+```
+
+The generated Cobertura report will be available under:
+
+```text
+tests/FizzBuzzTask.Tests/TestResults/<GUID>/coverage.cobertura.xml
+```
+
+### Generate an HTML Report
+
+Install ReportGenerator:
+
+```bash
+dotnet tool install -g dotnet-reportgenerator-globaltool
+```
+
+Generate the report:
+
+```bash
+reportgenerator \
+  -reports:"tests/**/coverage.cobertura.xml" \
+  -targetdir:"coveragereport" \
+  -reporttypes:Html
+```
+
+Open the report:
+
+```bash
+xdg-open coveragereport/index.html
+```
+
+### Latest Coverage Results
+
+The latest generated coverage report shows:
+
+| Component | Line Coverage | Branch Coverage |
+|---|---:|---:|
+| FizzBuzzDetector | 100% | 100% |
+| FizzBuzzResult | 100% | N/A |
+| Program | 0% | 0% |
+| **Overall** | **80.4%** | **92.3%** |
+
+The detector's business logic has complete line and branch coverage. The overall percentage is lower because the console application's `Program` class is not covered by the current unit tests.
+
+## Test Scenarios
+
+The xUnit test suite covers the following scenarios:
+
+### Input Validation
+- Null input.
+- Empty input.
+- Input shorter than the minimum length.
+- Input longer than the maximum length.
+
+### FizzBuzz Logic
+- Input containing fewer than three words.
+- Third word replacement with `Fizz`.
+- Fifth word replacement with `Buzz`.
+- Fifteenth word replacement with `FizzBuzz`.
+- Multiple replacements and correct total count.
+
+### Word Detection and Special Characters
+- Words containing apostrophes.
+- Punctuation and whitespace preservation.
+- Consecutive punctuation.
+- Numeric tokens.
+- Alphanumeric tokens.
+
+### Boundary Testing
+- Input with exactly 7 characters.
+- Input with exactly 100 characters.
+
+---
+
+**Note:** Each test focuses on verifying the expected behavior and output of the application, including input validation, replacement logic, word detection, and replacement counting.

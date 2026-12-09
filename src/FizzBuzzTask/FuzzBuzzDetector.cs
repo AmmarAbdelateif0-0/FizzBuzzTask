@@ -15,9 +15,7 @@ namespace FizzBuzzTask
 
             var result = new StringBuilder();
 
-            int fizzCount = 0;
-            int buzzCount = 0;
-            int fizzBuzzCount = 0;
+            int count = 0;
             int wordIndex = 0;
 
             int i = 0;
@@ -42,17 +40,17 @@ namespace FizzBuzzTask
                     if(wordIndex % 15 == 0)
                     {
                         result.Append("FizzBuzz");
-                        fizzBuzzCount++;
+                        count++;
                     }
                     else if(wordIndex % 5 == 0)
                     {
                         result.Append("Buzz");
-                        buzzCount++;
+                        count++;
                     }
                     else if (wordIndex % 3 == 0)
                     {
                         result.Append("Fizz");
-                        fizzCount++;
+                        count++;
                     }
                     else
                     {
@@ -68,9 +66,7 @@ namespace FizzBuzzTask
 
             return new FizzBuzzResult(
                     result.ToString(),
-                    fizzCount,
-                    buzzCount,
-                    fizzBuzzCount
+                    count
                 );
         }
 

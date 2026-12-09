@@ -16,13 +16,7 @@ class Program
             Console.WriteLine("Output:");
             Console.WriteLine(res.Output);
             Console.WriteLine();
-            Console.WriteLine($"Fizz Count: {res.FizzCount}");
-            Console.WriteLine();
-            Console.WriteLine($"Buzz Count: {res.BuzzCount}");
-            Console.WriteLine();
-            Console.WriteLine($"FizzBuzz Count: {res.FizzBuzzCount}");
-            Console.WriteLine();
-            Console.WriteLine($"Total Count: {res.Count}");
+            Console.WriteLine($"Count: {res.Count}");
         }
         catch(Exception ex)
         {
